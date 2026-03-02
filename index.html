@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Specifieke zorgvragen – Altrio Portaal</title>
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f9fafc;
+    color: #333;
+    line-height: 1.5;
+    padding: 20px;
+  }
+  h1, h2 {
+    color: #004b8d;
+  }
+  .section {
+    margin-bottom: 25px;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 15px 20px;
+    border: 1px solid #e2e8f0;
+  }
+  .section h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px;
+  }
+  .flow-step {
+    border-left: 4px solid #004b8d;
+    margin: 6px 0;
+    padding-left: 10px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 6px 8px;
+    margin-top: 4px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.95em;
+    box-sizing: border-box;
+  }
+  textarea { min-height: 70px; }
+  .inline { display: inline-block; width: 48%; }
+  .inline + .inline { margin-left: 4%; }
+  .hint { font-size: 0.85em; color: #6b7280; }
+  .submit-btn {
+    margin-top: 15px;
+    background: #004b8d;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .submit-btn:hover { background: #063970; }
+</style>
+</head>
+<body>
+
+<h1>Specifieke zorgvragen – Altrio</h1>
+
+<div class="section">
+  <h2>1. Wat loopt via dit formulier?</h2>
+  <div class="flow-step">
+    <strong>Dit formulier is bedoeld voor specifieke zorgvragen:</strong>
+    technische en hoogcomplexe zorg, wondzorg en stoma, oncologie en palliatieve zorg,
+    diabeteszorg, geriatrische en complexe casussen, en zorgcoördinatie en advies – inclusief
+    transmurale trajecten en vragen vanuit huisartsenpraktijken en ziekenhuizen.
+  </div>
+  <div class="flow-step">
+    <strong>Niet via dit formulier:</strong>
+    basiszorg, acute escalaties en louter administratieve vragen. Die volgen de bestaande interne procedures en kanalen.
+  </div>
+</div>
+
+<div class="section">
+  <h2>2. Aanvraagflow Specifieke zorgvragen (portaal/ZLO → Odoo)</h2>
+  <div class="flow-step">
+    <strong>Stap 1 – Aanvraag wordt ingevoerd:</strong>
+    Ziekenhuis, huisarts of zorglijnoperator (ZLO) vult dit formulier in via het Altrio-portaal.
+  </div>
+  <div class="flow-step">
+    <strong>Stap 2 – Automatisch Odoo-ticket:</strong>
+    Odoo maakt een ticket in het project “Specifieke zorgvragen – Altrio” met alle ingevulde gegevens en bijlagen.[web:18][web:32]
+  </div>
+  <div class="flow-step">
+    <strong>Stap 3 – Automatische routing:</strong>
+    Op basis van hoofdcluster (1–6), concrete specifieke zorgvraag en provincie worden de juiste gespecialiseerde verpleegkundigen, referenten en coördinatoren verwittigd (e-mail + Odoo-notificatie).
+  </div>
+  <div class="flow-step">
+    <strong>Stap 4 – Opstart & opvolging:</strong>
+    Verantwoordelijke neemt contact op met verwijzer en/of patiënt, plant de zorg of ondersteuning in en registreert alles in Care-Ace en Odoo.
+  </div>
+  <div class="flow-step">
+    <strong>Stap 5 – Afsluiting & rapportering:</strong>
+    Ticket wordt afgesloten wanneer zorg/ondersteuning opgestart of gemotiveerd afgewezen is; tickets voeden KPI-rapportage per cluster, per ziekenhuis en per regio.
+  </div>
+</div>
+
+<div class="section">
+  <h2>3. Aanvraag Specifieke zorgvragen – Formulier</h2>
+  <form>
+    <h3>3.1 Gegevens van de aanvrager</h3>
+
+    <label>Ik dien aan als *</label>
+    <select required>
+      <option value="">Kies...</option>
+      <option>Huisarts</option>
+      <option>Ziekenhuis – arts specialist</option>
+      <option>Ziekenhuis – ontslagplanner</option>
+      <option>Wachtpost</option>
+      <option>Andere zorgprofessional</option>
+      <option>Zorglijnoperator (intern)</option>
+    </select>
+
+    <label>Naam aanvrager *</label>
+    <input type="text" required>
+
+    <label>Organisatie / Ziekenhuis / Praktijk *</label>
+    <input type="text" required>
+
+    <div class="inline">
+      <label>Telefoon aanvrager *</label>
+      <input type="tel" required>
+    </div>
+    <div class="inline">
+      <label>E-mail aanvrager *</label>
+      <input type="email" required>
+    </div>
+
+    <h3>3.2 Waar gaat de vraag over?</h3>
+
+    <label>Type aanvraag *</label>
+    <select required>
+      <option value="">Kies...</option>
+      <option>Vraag over een patiënt</option>
+      <option>Andere vraag (praktijkondersteuning, wachtpost, samenwerking, ...)</option>
+    </select>
+
+    <h3>3.3 Als het over een patiënt gaat</h3>
+    <p class="hint">Deze velden zijn bedoeld wanneer de specifieke zorgvraag over een concrete patiënt gaat.</p>
+
+    <label>Naam patiënt</label>
+    <input type="text">
+
+    <div class="inline">
+      <label>Geboortedatum patiënt</label>
+      <input type="date">
+    </div>
+    <div class="inline">
+      <label>RIZIV/INSZ (optioneel)</label>
+      <input type="text">
+    </div>
+
+    <label>Adres patiënt</label>
+    <input type="text">
+
+    <div class="inline">
+      <label>Postcode</label>
+      <input type="text">
+    </div>
+    <div class="inline">
+      <label>Gemeente</label>
+      <input type="text">
+    </div>
+
+    <label>Provincie (zorglocatie)</label>
+    <select>
+      <option value="">Kies...</option>
+      <option>Antwerpen</option>
+      <option>Oost-Vlaanderen</option>
+      <option>West-Vlaanderen</option>
+      <option>Limburg</option>
+      <option>Vlaams-Brabant / Brussel</option>
+    </select>
+
+    <h3>3.4 Cluster Specifieke zorgvragen</h3>
+
+    <label>Hoofdcluster specifieke zorgvraag *</label>
+    <select required>
+      <option value="">Kies...</option>
+      <option>1. Technische en hoogcomplexe zorg</option>
+      <option>2. Wondzorg en stoma</option>
+      <option>3. Oncologie en palliatieve zorg</option>
+      <option>4. Diabeteszorg</option>
+      <option>5. Geriatrische en complexe casussen</option>
+      <option>6. Zorgcoördinatie en advies</option>
+    </select>
+
+    <label>Concrete specifieke zorgvraag (subtype) *</label>
+    <select required>
+      <option value="">Kies...</option>
+      <!-- 1. Technische en hoogcomplexe zorg -->
+      <option>1 – OPAT (Outpatient Parenteral Antibiotic Therapy)</option>
+      <option>1 – TPN (Totale Parenterale Voeding)</option>
+      <option>1 – Subcutane of intravesiculaire therapieën</option>
+      <option>1 – Tracheacanulezorg</option>
+      <option>1 – Zorg bij neurostimulatoren</option>
+      <option>1 – PEG/PEJ-sondezorg</option>
+      <option>1 – PICC-lijnen, midlines en complexe IV-toegang</option>
+      <!-- 2. Wondzorg en stoma -->
+      <option>2 – Complexe en niet-helende wonden</option>
+      <option>2 – VAC-therapie / negatieve druktherapie</option>
+      <option>2 – Diabetische voet / ulcus</option>
+      <option>2 – Oncologische wonden</option>
+      <option>2 – Stomazorg bij complexe of nieuwe opstart</option>
+      <option>2 – Brandwondzorg (beperkt, afhankelijk van expertise)</option>
+      <!-- 3. Oncologie en palliatieve zorg -->
+      <option>3 – Oncologische nazorg in de thuissituatie</option>
+      <option>3 – Symptomatische opvolging (pijn, misselijkheid, bijwerkingen)</option>
+      <option>3 – Palliatieve opvolging & coördinatie met huisarts en palliatieve teams</option>
+      <option>3 – Voorbereiding/ondersteuning bij palliatieve sedatie (binnen voorschriften)</option>
+      <!-- 4. Diabeteszorg -->
+      <option>4 – Opstart en opvolging van insulinebehandeling</option>
+      <option>4 – Educatie en coaching bij complexe diabetes</option>
+      <option>4 – Gebruik van sensoren en pompen (afhankelijk van expertise per provincie)</option>
+      <!-- 5. Geriatrische en complexe casussen -->
+      <option>5 – Zorg bij kwetsbare ouderen met multimorbiditeit</option>
+      <option>5 – Overbrugging bij ontslag van ziekenhuis naar thuis</option>
+      <option>5 – Zorgopvolging bij cognitieve achteruitgang</option>
+      <option>5 – Opvolging valincidenten en valpreventie</option>
+      <!-- 6. Zorgcoördinatie en advies -->
+      <option>6 – Klinisch redeneren bij complexe situaties</option>
+      <option>6 – Casusbespreking met collega’s</option>
+      <option>6 – Advies bij therapietrouw en medicatiebeheer</option>
+      <option>6 – Advies en ondersteuning rond valpreventie</option>
+    </select>
+
+    <label>Korte omschrijving van de specifieke zorgvraag *</label>
+    <textarea required placeholder="Beschrijf kort de vraag, context en doel van de specifieke zorgvraag."></textarea>
+
+    <label>Voorschrift / documenten toevoegen (optioneel)</label>
+    <input type="file" multiple>
+
+    <h3>3.5 Niet-patiëntgebonden specifieke zorgvragen (optioneel)</h3>
+    <p class="hint">
+      Invullen wanneer uw specifieke zorgvraag niet over één concrete patiënt gaat
+      (bv. ondersteuning huisartspraktijk, wachtpostondersteuning, afspraken rond een nieuw zorgtraject in de regio, casusoverleg op teamniveau).
+    </p>
+
+    <label>Beschrijving andere specifieke zorgvraag</label>
+    <textarea placeholder="Beschrijf uw vraag rond praktijkondersteuning, wachtpost, samenwerking, zorgpad, casusoverleg, ..."></textarea>
+
+    <button type="submit" class="submit-btn">Specifieke zorgvraag indienen (voorbeeld)</button>
+  </form>
+</div>
+
+</body>
+</html>
